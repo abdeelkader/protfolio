@@ -95,42 +95,93 @@
       z-index: 2;
     }
 
-    .intro-label {
+    .intro-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 3rem;
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .intro-top.show { opacity: 1; transform: none; }
+
+    .intro-mark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 50%;
+    }
+
+    .intro-tag {
       font-size: 0.7rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: #555;
-      margin-bottom: 2rem;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+      color: #666;
     }
 
-    .intro-label.show {
+    .intro-ring {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 300px; height: 300px;
+      margin: -150px 0 0 -150px;
+      z-index: 1;
+      pointer-events: none;
       opacity: 1;
-      transform: translateY(0);
+      transition: transform 1.3s cubic-bezier(0.76,0,0.24,1), opacity 0.9s ease;
     }
+    .intro-ring circle {
+      fill: none;
+      stroke: rgba(255,255,255,0.35);
+      stroke-width: 0.4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.65,0,0.35,1);
+    }
+    .intro-ring.draw circle { stroke-dashoffset: 0; }
+    .intro-ring.out { transform: scale(1.9); opacity: 0; }
 
     .intro-name {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(3.5rem, 12vw, 9rem);
-      line-height: 0.9;
-      letter-spacing: -0.04em;
-      overflow: hidden;
+      font-size: min(7.5vw, 9rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
 
-    .intro-name span {
-      display: block;
+    .intro-line { display: block; white-space: nowrap; }
+
+    .intro-name .ch {
+      display: inline-block;
+      transform-origin: 0 0;
       opacity: 0;
-      transform: translateY(110%);
-      transition: all 1s cubic-bezier(0.16,1,0.3,1);
+      transform: translateY(0.6em);
+      filter: blur(10px);
+      transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16,1,0.3,1), filter 0.9s ease;
     }
+    .intro-name .ch.in { opacity: 1; transform: none; filter: blur(0); }
+    .intro-name .ch.mono { transform: none; }
 
-    .intro-name span.show {
-      opacity: 1;
-      transform: translateY(0);
+    .intro-sub {
+      margin-top: 1.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #666;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);
     }
+    .intro-sub.show { opacity: 1; transform: none; }
 
     .intro-progress {
       position: absolute;
@@ -156,6 +207,13 @@
 
     .intro-counter.show {
       opacity: 1;
+    }
+
+    @media (max-width: 700px) {
+      .intro-top { padding: 1.2rem 1.25rem; }
+      .intro-mark { width: 38px; height: 38px; font-size: 0.82rem; }
+      .intro-tag { font-size: 0.6rem; letter-spacing: 0.2em; }
+      .intro-sub { font-size: 0.6rem; letter-spacing: 0.2em; margin-top: 1.2rem; }
     }
 
     /* ========== MAIN SITE ========== */
@@ -1028,8 +1086,18 @@
         text-align: center;
       }
 
+      .intro-content {
+        width: 100%;
+        padding: 0 1rem;
+      }
       .intro-name {
-        font-size: clamp(2.8rem, 14vw, 4.5rem);
+        font-size: 7.5vw;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        padding-bottom: 0.1em;
+      }
+      .intro-label {
+        margin-bottom: 1.4rem;
       }
       .intro-counter {
         bottom: 2rem;
@@ -1067,12 +1135,17 @@
   <!-- INTRO -->
   <div class="intro" id="intro">
     <div class="intro-bg"></div>
+    <div class="intro-top" id="introTop">
+      <div class="intro-mark">AB</div>
+      <div class="intro-tag">Portfolio 2026</div>
+    </div>
+    <svg class="intro-ring" id="introRing" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>
     <div class="intro-content">
-      <div class="intro-label" id="introLabel">Portfolio 2026</div>
       <div class="intro-name">
-        <span id="introLine1">ABDELKADER</span>
-        <span id="introLine2">BERRAKI</span>
+        <span class="intro-line" id="introLine1">ABDELKADER</span>
+        <span class="intro-line" id="introLine2">BERRAKI</span>
       </div>
+      <div class="intro-sub" id="introSub">Developer · Designer · Editor</div>
     </div>
     <div class="intro-progress" id="introProgress"></div>
     <div class="intro-counter" id="introCounter">00</div>
@@ -1453,34 +1526,106 @@
     // ========== INTRO SEQUENCE ==========
     const intro = document.getElementById('intro');
     const site = document.getElementById('site');
-    const introLabel = document.getElementById('introLabel');
-    const introLine1 = document.getElementById('introLine1');
-    const introLine2 = document.getElementById('introLine2');
+    const introTop = document.getElementById('introTop');
+    const introRing = document.getElementById('introRing');
+    const introSub = document.getElementById('introSub');
     const introProgress = document.getElementById('introProgress');
     const introCounter = document.getElementById('introCounter');
 
-    function runIntro() {
-      // Label
-      setTimeout(() => introLabel.classList.add('show'), 200);
+    function splitLetters(el) {
+      const text = el.textContent.trim();
+      el.textContent = '';
+      return [...text].map(c => {
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = c;
+        el.appendChild(s);
+        return s;
+      });
+    }
 
-      // Name lines
-      setTimeout(() => introLine1.classList.add('show'), 500);
-      setTimeout(() => introLine2.classList.add('show'), 700);
+    async function runIntro() {
+      const line1 = splitLetters(document.getElementById('introLine1'));
+      const line2 = splitLetters(document.getElementById('introLine2'));
+      const A = line1[0];   // A of Abdelkader
+      const B = line2[0];   // B of Berraki
 
-      // Counter + progress
+      // wait for fonts so measurements are right
+      try {
+        await Promise.race([
+          document.fonts.load('800 1em Syne'),
+          new Promise(r => setTimeout(r, 2000))
+        ]);
+      } catch (e) {}
+
+      // --- measure final positions, then move A and B to the centre as a big monogram ---
+      const rA = A.getBoundingClientRect();
+      const rB = B.getBoundingClientRect();
+      const iw = window.innerWidth, ih = window.innerHeight;
+      const W = Math.min(iw * 0.5, ih * 0.7);            // monogram width
+      const s = W / (rA.width + rB.width);               // scale factor
+      const left = (iw - W) / 2;
+      const cy = ih * 0.47;
+      const place = (el, r, x) => {
+        const dx = x - r.left;
+        const dy = (cy - r.height * s / 2) - r.top;
+        el.style.transition = 'none';
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+      };
+      place(A, rA, left);
+      place(B, rB, left + rA.width * s);
+      A.classList.add('mono'); B.classList.add('mono');
+
+      // ring around the monogram
+      const d = Math.min(W * 1.55, iw * 0.92, ih * 0.8);
+      introRing.style.width = introRing.style.height = d + 'px';
+      introRing.style.margin = (-d / 2 + (cy - ih / 2)) + 'px 0 0 ' + (-d / 2) + 'px';
+
+      void A.offsetWidth; // flush
+
+      // --- 1. monogram appears ---
+      setTimeout(() => introTop.classList.add('show'), 150);
+      setTimeout(() => {
+        A.style.transition = B.style.transition = 'opacity 1s ease, filter 1s ease';
+        A.classList.add('in'); 
+        setTimeout(() => B.classList.add('in'), 140);
+        introRing.classList.add('draw');
+      }, 350);
+
+      // progress + counter (whole intro)
+      const DUR = 3700, START = 200;
+      introProgress.style.transition = 'width ' + DUR + 'ms cubic-bezier(0.65,0,0.35,1)';
       setTimeout(() => {
         introCounter.classList.add('show');
         introProgress.style.width = '100%';
+        const t0 = performance.now();
+        (function tick(now) {
+          const t = Math.min((now - t0) / DUR, 1);
+          const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+          introCounter.textContent = String(Math.round(e * 100)).padStart(2, '0');
+          if (t < 1) requestAnimationFrame(tick);
+        })(t0);
+      }, START);
 
-        let count = 0;
-        const counterInterval = setInterval(() => {
-          count += 2;
-          introCounter.textContent = String(Math.min(count, 100)).padStart(2, '0');
-          if (count >= 100) clearInterval(counterInterval);
-        }, 32);
-      }, 900);
+      // --- 2. the transition: A and B fly into the name, the other letters pour in ---
+      setTimeout(() => {
+        introRing.classList.add('out');
+        const fly = 'transform 1.4s cubic-bezier(0.76,0,0.24,1)';
+        A.style.transition = fly;
+        B.style.transition = fly + ' 0.08s';
+        A.style.transform = 'none';
+        B.style.transform = 'none';
 
-      // Exit intro
+        let i = 0;
+        [...line1.slice(1), ...line2.slice(1)].forEach(ch => {
+          ch.style.transitionDelay = (0.35 + i * 0.055) + 's';
+          requestAnimationFrame(() => ch.classList.add('in'));
+          i++;
+        });
+        setTimeout(() => introSub.classList.add('show'), 1900);
+      }, 1800);
+
+      // --- 3. exit ---
       setTimeout(() => {
         intro.style.transition = 'transform 1.1s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s';
         intro.style.transform = 'translateY(-100%)';
@@ -1500,7 +1645,7 @@
 
         // Remove intro from DOM after animation
         setTimeout(() => intro.remove(), 1200);
-      }, 2800);
+      }, 4300);
     }
 
     // Run intro on load
